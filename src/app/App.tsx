@@ -1,14 +1,13 @@
-import { BrowserRouter } from 'react-router-dom'
-
-import { TooltipProvider } from '@/components/ui/tooltip'
+import { AppProviders } from '@app/providers'
 import { AppRoutes } from '@/routes'
+import { ErrorBoundary } from '@components/feedback/ErrorBoundary'
 
 export function App() {
   return (
-    <BrowserRouter>
-      <TooltipProvider>
+    <ErrorBoundary>
+      <AppProviders>
         <AppRoutes />
-      </TooltipProvider>
-    </BrowserRouter>
+      </AppProviders>
+    </ErrorBoundary>
   )
 }
