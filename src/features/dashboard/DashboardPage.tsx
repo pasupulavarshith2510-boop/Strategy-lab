@@ -1,3 +1,13 @@
+import { DashboardHero } from "./DashboardHero";
+import { StatsGrid } from "./StatsGrid";
+import { RecentSimulations } from "./RecentSimulations";
+
 export function DashboardPage() {
-  return <h1>Dashboard</h1>
+  return (
+    <main className="space-y-8">
+      <DashboardHero />
+      <StatsGrid/>
+      <RecentSimulations />
+    </main>
+  );
 }

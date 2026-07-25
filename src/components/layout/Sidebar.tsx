@@ -10,6 +10,7 @@ import {
   PanelLeftOpen,
   Settings,
   Workflow,
+  Sparkles,
 } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 
@@ -29,6 +30,7 @@ const NAV_ICONS: Record<string, ComponentType<{ className?: string }>> = {
   'Strategy Library': BookOpen,
   Settings: Settings,
   About: Info,
+  'AI Assistant': Sparkles,
 }
 
 interface SidebarProps {
@@ -47,19 +49,29 @@ export function Sidebar({ className, onNavigate }: SidebarProps) {
         className,
       )}
     >
-      <div className="flex h-16 items-center justify-between gap-2 px-4">
+      <div className="flex h-20 items-center justify-between px-4">
         {!sidebarCollapsed && (
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold tracking-wide text-sidebar-foreground">
-              {APP_NAME}
-            </p>
-            <p className="truncate text-xs text-muted-foreground">Foundation</p>
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 shadow-lg">
+              <Sparkles className="h-5 w-5 text-white" />
+            </div>
+
+            <div>
+              <h1 className="text-sm font-bold tracking-wide text-sidebar-foreground">
+                {APP_NAME}
+              </h1>
+
+              <p className="text-xs text-muted-foreground">
+                Mathematical Strategy Lab
+              </p>
+            </div>
           </div>
         )}
+
         <Button
           variant="ghost"
           size="icon"
-          className="shrink-0 text-sidebar-foreground"
+          className="text-sidebar-foreground hover:bg-white/10"
           onClick={toggleSidebar}
           aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
@@ -86,22 +98,43 @@ export function Sidebar({ className, onNavigate }: SidebarProps) {
                 onClick={onNavigate}
                 className={({ isActive }) =>
                   cn(
-                    'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                    'group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200',
                     sidebarCollapsed && 'justify-center px-2',
                     isActive
-                      ? 'bg-primary/15 text-primary'
-                      : 'text-sidebar-foreground/80 hover:bg-white/5 hover:text-sidebar-foreground',
+                      ? 'bg-primary text-primary-foreground shadow-lg'
+                      : 'text-sidebar-foreground/70 hover:bg-white/10 hover:text-sidebar-foreground hover:translate-x-1'
                   )
                 }
                 title={sidebarCollapsed ? item.title : undefined}
               >
-                {Icon ? <Icon className="size-4 shrink-0" /> : null}
+                {Icon ? <Icon className="size-5 shrink-0 transition-transform duration-200 group-hover:scale-110" /> : null}
                 {!sidebarCollapsed && <span>{item.title}</span>}
               </NavLink>
             )
           })}
         </nav>
       </ScrollArea>
+      <Separator className="bg-white/10" />
+
+      <div
+        className={cn(
+          'px-4 py-3',
+          sidebarCollapsed && 'flex justify-center px-2',
+        )}
+      >
+        {sidebarCollapsed ? (
+          <Sparkles className="size-5 text-violet-400" />
+        ) : (
+          <>
+            <p className="text-xs font-medium text-sidebar-foreground">
+              Strategy Lab
+            </p>
+            <p className="text-[11px] text-muted-foreground">
+              Version 0.1.0 Alpha
+            </p>
+          </>
+        )}
+      </div>
     </aside>
   )
 }
