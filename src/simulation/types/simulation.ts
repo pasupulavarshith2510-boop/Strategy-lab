@@ -1,3 +1,4 @@
+import type { SimulationConfig } from "@/features/simulator/types";
 
 export type StopReason =
     | "MAX_BETS"
