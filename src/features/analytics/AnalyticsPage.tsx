@@ -1,3 +1,3 @@
 export function AnalyticsPage() {
-  return <h1>Analytics</h1>
+  return <h1>Analytics</h1>;
 }

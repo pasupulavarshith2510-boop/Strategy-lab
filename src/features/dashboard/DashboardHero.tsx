@@ -16,9 +16,9 @@ export function DashboardHero() {
           </h1>
 
           <p className="mt-4 text-muted-foreground">
-            Design, simulate and optimize mathematical betting strategies
-            using powerful statistical simulations. Compare outcomes and
-            discover better approaches before risking real money.
+            Design, simulate and optimize mathematical betting strategies using
+            powerful statistical simulations. Compare outcomes and discover
+            better approaches before risking real money.
           </p>
         </div>
 

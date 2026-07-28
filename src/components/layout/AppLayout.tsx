@@ -1,12 +1,12 @@
-import { Outlet } from 'react-router-dom'
+import { Outlet } from "react-router-dom";
 
-import { Sidebar } from '@/components/layout/Sidebar'
-import { TopNav } from '@/components/layout/TopNav'
-import { cn } from '@/lib/utils'
-import { useLayoutStore } from '@/state/layout-store'
+import { Sidebar } from "@/components/layout/Sidebar";
+import { TopNav } from "@/components/layout/TopNav";
+import { cn } from "@/lib/utils";
+import { useLayoutStore } from "@/state/layout-store";
 
 export function AppLayout() {
-  const { mobileSidebarOpen, setMobileSidebarOpen } = useLayoutStore()
+  const { mobileSidebarOpen, setMobileSidebarOpen } = useLayoutStore();
 
   return (
     <div className="relative min-h-screen bg-background">
@@ -31,8 +31,8 @@ export function AppLayout() {
 
         <div
           className={cn(
-            'fixed inset-y-0 left-0 z-40 w-64 transition-transform duration-200 ease-in-out md:hidden',
-            mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full',
+            "fixed inset-y-0 left-0 z-40 w-64 transition-transform duration-200 ease-in-out md:hidden",
+            mobileSidebarOpen ? "translate-x-0" : "-translate-x-full",
           )}
         >
           <Sidebar onNavigate={() => setMobileSidebarOpen(false)} />
@@ -48,5 +48,5 @@ export function AppLayout() {
         </div>
       </div>
     </div>
-  )
+  );
 }

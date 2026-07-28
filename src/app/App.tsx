@@ -1,6 +1,6 @@
-import { AppProviders } from '@app/providers'
-import { AppRoutes } from '@/routes'
-import { ErrorBoundary } from '@components/feedback/ErrorBoundary'
+import { AppProviders } from "@app/providers";
+import { AppRoutes } from "@/routes";
+import { ErrorBoundary } from "@components/feedback/ErrorBoundary";
 
 export function App() {
   return (
@@ -9,5 +9,5 @@ export function App() {
         <AppRoutes />
       </AppProviders>
     </ErrorBoundary>
-  )
+  );
 }

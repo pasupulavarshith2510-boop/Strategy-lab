@@ -30,7 +30,13 @@ export function PerformanceChart() {
       <div className="rounded-2xl border border-white/10 bg-background/30 p-4">
         <svg viewBox="0 0 360 120" className="h-48 w-full">
           <defs>
-            <linearGradient id="performanceGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <linearGradient
+              id="performanceGradient"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="0%"
+            >
               <stop offset="0%" stopColor="#7c3aed" />
               <stop offset="100%" stopColor="#38bdf8" />
             </linearGradient>

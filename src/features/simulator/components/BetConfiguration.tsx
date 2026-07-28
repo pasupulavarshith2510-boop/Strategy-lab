@@ -1,8 +1,8 @@
-import { Button } from '@/components/ui/button';
+import { Button } from "@/components/ui/button";
 
-import type { BetConfig, RollCondition } from '../types';
-import { SectionCard } from './SectionCard';
-import { SimulatorInput } from './SimulatorInput';
+import type { BetConfig, RollCondition } from "../types";
+import { SectionCard } from "./SectionCard";
+import { SimulatorInput } from "./SimulatorInput";
 
 interface BetConfigurationProps {
   bet: BetConfig;
@@ -10,8 +10,8 @@ interface BetConfigurationProps {
 }
 
 const rollOptions: Array<{ label: string; value: RollCondition }> = [
-  { label: 'Roll Over', value: 'over' },
-  { label: 'Roll Under', value: 'under' },
+  { label: "Roll Over", value: "over" },
+  { label: "Roll Under", value: "under" },
 ];
 
 export function BetConfiguration({ bet, onBetChange }: BetConfigurationProps) {
@@ -28,7 +28,7 @@ export function BetConfiguration({ bet, onBetChange }: BetConfigurationProps) {
           min={1}
           step={0.01}
           description="Base bet must be greater than zero."
-          onChange={(value) => onBetChange('baseBet', Number(value))}
+          onChange={(value) => onBetChange("baseBet", Number(value))}
         />
 
         <SimulatorInput
@@ -38,7 +38,7 @@ export function BetConfiguration({ bet, onBetChange }: BetConfigurationProps) {
           min={1}
           step={0.01}
           description="Bankroll must remain positive."
-          onChange={(value) => onBetChange('startingBankroll', Number(value))}
+          onChange={(value) => onBetChange("startingBankroll", Number(value))}
         />
 
         <SimulatorInput
@@ -49,7 +49,7 @@ export function BetConfiguration({ bet, onBetChange }: BetConfigurationProps) {
           max={95}
           step={1}
           description="Use a value between 1% and 95%."
-          onChange={(value) => onBetChange('winChance', Number(value))}
+          onChange={(value) => onBetChange("winChance", Number(value))}
         />
 
         <SimulatorInput
@@ -60,7 +60,9 @@ export function BetConfiguration({ bet, onBetChange }: BetConfigurationProps) {
           max={5000}
           step={100}
           description="Allowed range is 100 to 5000."
-          onChange={(value) => onBetChange('numberOfSimulations', Number(value))}
+          onChange={(value) =>
+            onBetChange("numberOfSimulations", Number(value))
+          }
         />
       </div>
 
@@ -75,9 +77,9 @@ export function BetConfiguration({ bet, onBetChange }: BetConfigurationProps) {
                 <Button
                   key={option.value}
                   type="button"
-                  variant={active ? 'default' : 'outline'}
+                  variant={active ? "default" : "outline"}
                   size="sm"
-                  onClick={() => onBetChange('rollCondition', option.value)}
+                  onClick={() => onBetChange("rollCondition", option.value)}
                 >
                   {option.label}
                 </Button>
@@ -92,7 +94,7 @@ export function BetConfiguration({ bet, onBetChange }: BetConfigurationProps) {
             type="text"
             value={bet.seed}
             placeholder="Leave blank for random"
-            onChange={(value) => onBetChange('seed', value)}
+            onChange={(value) => onBetChange("seed", value)}
           />
         </div>
       </div>

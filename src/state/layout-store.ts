@@ -1,12 +1,12 @@
-import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 interface LayoutState {
-  sidebarCollapsed: boolean
-  mobileSidebarOpen: boolean
-  toggleSidebar: () => void
-  setSidebarCollapsed: (collapsed: boolean) => void
-  setMobileSidebarOpen: (open: boolean) => void
+  sidebarCollapsed: boolean;
+  mobileSidebarOpen: boolean;
+  toggleSidebar: () => void;
+  setSidebarCollapsed: (collapsed: boolean) => void;
+  setMobileSidebarOpen: (open: boolean) => void;
 }
 
 export const useLayoutStore = create<LayoutState>()(
@@ -20,8 +20,8 @@ export const useLayoutStore = create<LayoutState>()(
       setMobileSidebarOpen: (open) => set({ mobileSidebarOpen: open }),
     }),
     {
-      name: 'strategy-lab-layout',
+      name: "strategy-lab-layout",
       partialize: (state) => ({ sidebarCollapsed: state.sidebarCollapsed }),
     },
   ),
-)
+);

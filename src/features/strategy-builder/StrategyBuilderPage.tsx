@@ -1,3 +1,3 @@
 export function StrategyBuilderPage() {
-  return <h1>Strategy Builder</h1>
+  return <h1>Strategy Builder</h1>;
 }

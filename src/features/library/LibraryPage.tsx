@@ -1,3 +1,3 @@
 export function LibraryPage() {
-  return <h1>Strategy Library</h1>
+  return <h1>Strategy Library</h1>;
 }

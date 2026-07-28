@@ -1,8 +1,8 @@
 import type {
-    BetResult,
-    SimulationResult,
-    SimulationStatistics,
-    StopReason,
+  BetResult,
+  SimulationResult,
+  SimulationStatistics,
+  StopReason,
 } from "../types/simulation";
 
 import type { SimulationConfig } from "@/features/simulator/types";
@@ -11,81 +11,77 @@ import type { SimulationConfig } from "@/features/simulator/types";
  * Creates the initial statistics object.
  */
 export class Statistics {
-    static create(initialBalance: number): SimulationStatistics {
-        return {
-            wins: 0,
-            losses: 0,
-            totalBets: 0,
-            totalWagered: 0,
-            maximumBalance: initialBalance,
-            minimumBalance: initialBalance,
-        };
+  static create(initialBalance: number): SimulationStatistics {
+    return {
+      wins: 0,
+      losses: 0,
+      totalBets: 0,
+      totalWagered: 0,
+      maximumBalance: initialBalance,
+      minimumBalance: initialBalance,
+    };
+  }
+
+  /**
+   * Updates statistics after each bet.
+   */
+  static update(statistics: SimulationStatistics, bet: BetResult): void {
+    statistics.totalBets++;
+    statistics.totalWagered += bet.betAmount;
+
+    if (bet.isWin) {
+      statistics.wins++;
+    } else {
+      statistics.losses++;
     }
 
-    /**
-     * Updates statistics after each bet.
-     */
-    static update(
-        statistics: SimulationStatistics,
-        bet: BetResult
-    ): void {
-        statistics.totalBets++;
-        statistics.totalWagered += bet.betAmount;
+    statistics.maximumBalance = Math.max(
+      statistics.maximumBalance,
+      bet.balanceAfter,
+    );
 
-        if (bet.isWin) {
-            statistics.wins++;
-        } else {
-            statistics.losses++;
-        }
+    statistics.minimumBalance = Math.min(
+      statistics.minimumBalance,
+      bet.balanceAfter,
+    );
+  }
 
-        statistics.maximumBalance = Math.max(
-            statistics.maximumBalance,
-            bet.balanceAfter
-        );
+  /**
+   * Builds the final simulation result.
+   */
+  static buildResult(
+    config: SimulationConfig,
+    statistics: SimulationStatistics,
+    finalBalance: number,
+    stopReason: StopReason,
+    history: BetResult[],
+  ): SimulationResult {
+    const totalProfit = finalBalance - config.bet.startingBankroll;
 
-        statistics.minimumBalance = Math.min(
-            statistics.minimumBalance,
-            bet.balanceAfter
-        );
-    }
+    const winRate =
+      statistics.totalBets === 0
+        ? 0
+        : Number(((statistics.wins / statistics.totalBets) * 100).toFixed(2));
 
-    /**
-     * Builds the final simulation result.
-     */
-    static buildResult(
-        config: SimulationConfig,
-        statistics: SimulationStatistics,
-        finalBalance: number,
-        stopReason: StopReason,
-        history: BetResult[]
-    ): SimulationResult {
-        const totalProfit =
-            finalBalance - config.bet.startingBankroll;
+    return {
+      config,
+      finalBalance,
+      totalProfit,
 
-        const winRate =
-            statistics.totalBets === 0
-                ? 0
-                : (statistics.wins / statistics.totalBets) * 100;
+      wins: statistics.wins,
+      losses: statistics.losses,
 
-        return {
-            config,
-            finalBalance,
-            totalProfit,
+      winRate,
 
-            wins: statistics.wins,
-            losses: statistics.losses,
+      totalBets: statistics.totalBets,
+      totalWagered: statistics.totalWagered,
 
-            winRate,
+      maximumBalance: statistics.maximumBalance,
+      minimumBalance: statistics.minimumBalance,
 
-            totalBets: statistics.totalBets,
-            totalWagered: statistics.totalWagered,
+      stopReason,
 
-            maximumBalance: statistics.maximumBalance,
-            minimumBalance: statistics.minimumBalance,
-
-            stopReason,
-
-            history,
-        };
-    }
+      history,
+    };
+  }
 }

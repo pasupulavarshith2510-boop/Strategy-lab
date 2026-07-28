@@ -57,7 +57,9 @@ export function PopularStrategies() {
             className="rounded-2xl border border-white/10 bg-background/30 p-5 transition-all duration-200 hover:border-primary/30"
           >
             <div className="mb-4 flex items-center justify-between">
-              <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${getRiskClasses(strategy.risk)}`}>
+              <span
+                className={`rounded-full px-2.5 py-1 text-xs font-medium ${getRiskClasses(strategy.risk)}`}
+              >
                 {strategy.risk}
               </span>
               <span className="text-sm font-semibold text-primary">

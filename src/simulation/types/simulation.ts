@@ -1,68 +1,68 @@
 import type { SimulationConfig } from "@/features/simulator/types";
 
 export type StopReason =
-    | "MAX_BETS"
-    | "TARGET_PROFIT"
-    | "STOP_LOSS"
-    | "MAXIMUM_BET_SIZE"
-    | "MINIMUM_BANKROLL";
+  | "MAX_BETS"
+  | "TARGET_PROFIT"
+  | "STOP_LOSS"
+  | "MAXIMUM_BET_SIZE"
+  | "MINIMUM_BANKROLL";
 
 /**
  * Result of a single simulated bet.
  */
 export interface BetResult {
-    betNumber: number;
+  betNumber: number;
 
-    betAmount: number;
+  betAmount: number;
 
-    balanceBefore: number;
-    balanceAfter: number;
+  balanceBefore: number;
+  balanceAfter: number;
 
-    diceRoll: number;
+  diceRoll: number;
 
-    isWin: boolean;
+  isWin: boolean;
 
-    payoutMultiplier: number;
+  payoutMultiplier: number;
 
-    profit: number;
+  profit: number;
 }
 
 /**
  * Internal statistics collected while the simulation runs.
  */
 export interface SimulationStatistics {
-    wins: number;
-    losses: number;
+  wins: number;
+  losses: number;
 
-    totalBets: number;
+  totalBets: number;
 
-    totalWagered: number;
+  totalWagered: number;
 
-    maximumBalance: number;
-    minimumBalance: number;
+  maximumBalance: number;
+  minimumBalance: number;
 }
 
 /**
  * Final simulation output.
  */
 export interface SimulationResult {
-    finalBalance: number;
+  finalBalance: number;
 
-    totalProfit: number;
+  totalProfit: number;
 
-    wins: number;
-    losses: number;
+  wins: number;
+  losses: number;
 
-    winRate: number;
+  winRate: number;
 
-    totalBets: number;
+  totalBets: number;
 
-    totalWagered: number;
+  totalWagered: number;
 
-    maximumBalance: number;
-    minimumBalance: number;
+  maximumBalance: number;
+  minimumBalance: number;
 
-    stopReason: StopReason;
+  stopReason: StopReason;
 
-    history: BetResult[];
+  history: BetResult[];
 }

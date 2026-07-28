@@ -4,108 +4,116 @@ import { DiceRng } from "../dice/DiceRng";
 import { RollEvaluator } from "../dice/RollEvaluator";
 import { PayoutCalculator } from "../dice/PayoutCalculator";
 
-import { FlatBettingStrategy } from "../strategies/FlatBettingStrategy";
+import { StrategyFactory } from "../strategies/StrategyFactory";
 import { Statistics } from "../statistics/Statistics";
 
 import type {
-    BetResult,
-    SimulationResult,
-    StopReason,
+  BetResult,
+  SimulationResult,
+  StopReason,
 } from "../types/simulation";
 
 export class SimulationEngine {
-    static run(config: SimulationConfig): SimulationResult {
-        let balance = config.bet.startingBankroll;
+  static run(config: SimulationConfig): SimulationResult {
+    let balance = config.bet.startingBankroll;
 
-        const statistics = Statistics.create(balance);
+    const statistics = Statistics.create(balance);
+    const history: BetResult[] = [];
+    const strategy = StrategyFactory.create(config);
 
-        const history: BetResult[] = [];
+    strategy.initialize(config);
 
-        let stopReason: StopReason = "MAX_BETS";
+    let stopReason: StopReason = "MAX_BETS";
 
-        for (let betNumber = 1; betNumber <= config.autoBet.numberOfBets; betNumber++) {
-            const betAmount = FlatBettingStrategy.getBetAmount(config);
+    const maxBets = config.autoBet.infiniteMode
+      ? Number.MAX_SAFE_INTEGER
+      : config.autoBet.numberOfBets;
 
-            const balanceBefore = balance;
+    for (let betNumber = 1; betNumber <= maxBets; betNumber++) {
+      const betAmount = strategy.getCurrentBet();
 
-            const roll = DiceRng.roll();
+      // Stop before placing an oversized bet
+      if (
+        config.stopConditions.maximumBetSize > 0 &&
+        betAmount > config.stopConditions.maximumBetSize
+      ) {
+        stopReason = "MAXIMUM_BET_SIZE";
+        break;
+      }
 
-            const isWin = RollEvaluator.isWin(
-                roll,
-                config.bet.winChance,
-                config.bet.rollCondition
-            );
+      const balanceBefore = balance;
 
-            const multiplier = PayoutCalculator.getMultiplier(
-                config.bet.winChance
-            );
+      const roll = DiceRng.roll();
 
-            const profit = isWin
-                ? betAmount * (multiplier - 1)
-                : -betAmount;
+      const isWin = RollEvaluator.isWin(
+        roll,
+        config.bet.winChance,
+        config.bet.rollCondition,
+      );
 
-            balance += profit;
+      const multiplier = PayoutCalculator.getMultiplier(config.bet.winChance);
 
-            const bet: BetResult = {
-                betNumber,
-                betAmount,
+      const profit = isWin ? betAmount * (multiplier - 1) : -betAmount;
 
-                balanceBefore,
-                balanceAfter: balance,
+      balance += profit;
 
-                diceRoll: roll,
+      const currentProfit = balance - config.bet.startingBankroll;
 
-                isWin,
+      const bet: BetResult = {
+        betNumber,
+        betAmount,
 
-                payoutMultiplier: multiplier,
+        balanceBefore,
+        balanceAfter: balance,
 
-                profit,
-            };
+        diceRoll: roll,
 
-            history.push(bet);
+        isWin,
 
-            Statistics.update(statistics, bet);
-            if (
-                balance - config.bet.startingBankroll >=
-                config.stopConditions.targetProfit
-            ) {
-                stopReason = "TARGET_PROFIT";
-                break;
-            }
+        payoutMultiplier: multiplier,
 
-            if (
-                config.bet.startingBankroll - balance >=
-                config.stopConditions.stopLoss
-            ) {
-                stopReason = "STOP_LOSS";
-                break;
-            }
+        profit,
+      };
 
-            if (
-                balance <=
-                config.stopConditions.minimumBankroll
-            ) {
-                stopReason = "MINIMUM_BANKROLL";
-                break;
-            }
+      history.push(bet);
 
-            if (
-                betAmount >=
-                config.stopConditions.maximumBetSize
-            ) {
-                stopReason = "MAXIMUM_BET_SIZE";
-                break;
-            }
+      Statistics.update(statistics, bet);
+      strategy.onResult(isWin);
 
-            // Stop conditions come next...
-        }
+      // Target Profit
+      if (
+        config.stopConditions.targetProfit > 0 &&
+        currentProfit >= config.stopConditions.targetProfit
+      ) {
+        stopReason = "TARGET_PROFIT";
+        break;
+      }
 
-        return Statistics.buildResult(
-            config,
-            statistics,
-            balance,
-            stopReason,
-            history
-        );
+      // Stop Loss
+      if (
+        config.stopConditions.stopLoss > 0 &&
+        -currentProfit >= config.stopConditions.stopLoss
+      ) {
+        stopReason = "STOP_LOSS";
+        break;
+      }
+
+      // Minimum Bankroll
+      if (
+        config.stopConditions.minimumBankroll > 0 &&
+        balance <= config.stopConditions.minimumBankroll
+      ) {
+        stopReason = "MINIMUM_BANKROLL";
+        break;
+      }
     }
+
+    return Statistics.buildResult(
+      config,
+      statistics,
+      balance,
+      stopReason,
+      history,
+    );
+  }
 }

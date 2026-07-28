@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
-import { cn } from '@/lib/utils';
+import { cn } from "@/lib/utils";
 
 interface SectionCardProps {
   title: string;
@@ -9,12 +9,24 @@ interface SectionCardProps {
   className?: string;
 }
 
-export function SectionCard({ title, description, children, className }: SectionCardProps) {
+export function SectionCard({
+  title,
+  description,
+  children,
+  className,
+}: SectionCardProps) {
   return (
-    <section className={cn('rounded-2xl border border-white/10 bg-card/40 p-6 shadow-sm backdrop-blur-sm', className)}>
+    <section
+      className={cn(
+        "rounded-2xl border border-white/10 bg-card/40 p-6 shadow-sm backdrop-blur-sm",
+        className,
+      )}
+    >
       <div className="mb-6">
         <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
-        {description ? <p className="mt-2 text-sm text-muted-foreground">{description}</p> : null}
+        {description ? (
+          <p className="mt-2 text-sm text-muted-foreground">{description}</p>
+        ) : null}
       </div>
       {children}
     </section>

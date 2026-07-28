@@ -1,6 +1,7 @@
-export type RollCondition = 'over' | 'under';
+export type RollCondition = "over" | "under";
 
-export type StrategyType = 'flat' | 'martingale' | 'fibonacci' | 'dAlembert' | 'kelly';
+export type StrategyType =
+  "flat" | "martingale" | "fibonacci" | "dAlembert" | "kelly";
 
 export interface BetConfig {
   baseBet: number;

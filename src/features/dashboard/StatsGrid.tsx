@@ -1,9 +1,4 @@
-import {
-  Activity,
-  DollarSign,
-  Target,
-  Workflow,
-} from "lucide-react";
+import { Activity, DollarSign, Target, Workflow } from "lucide-react";
 
 import { StatCard } from "./StatCard";
 
@@ -39,4 +34,4 @@ export const StatsGrid = () => {
       />
     </section>
   );
-}
+};

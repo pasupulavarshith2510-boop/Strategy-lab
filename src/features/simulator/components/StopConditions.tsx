@@ -1,13 +1,19 @@
-import type { StopConditions } from '../types';
-import { SectionCard } from './SectionCard';
-import { SimulatorInput } from './SimulatorInput';
+import type { StopConditions } from "../types";
+import { SectionCard } from "./SectionCard";
+import { SimulatorInput } from "./SimulatorInput";
 
 interface StopConditionsProps {
   stopConditions: StopConditions;
-  onStopConditionsChange: <K extends keyof StopConditions>(key: K, value: StopConditions[K]) => void;
+  onStopConditionsChange: <K extends keyof StopConditions>(
+    key: K,
+    value: StopConditions[K],
+  ) => void;
 }
 
-export function StopConditions({ stopConditions, onStopConditionsChange }: StopConditionsProps) {
+export function StopConditions({
+  stopConditions,
+  onStopConditionsChange,
+}: StopConditionsProps) {
   return (
     <SectionCard
       title="Stop Conditions"
@@ -19,14 +25,18 @@ export function StopConditions({ stopConditions, onStopConditionsChange }: StopC
           type="number"
           value={stopConditions.targetProfit}
           step={0.01}
-          onChange={(value) => onStopConditionsChange('targetProfit', Number(value))}
+          onChange={(value) =>
+            onStopConditionsChange("targetProfit", Number(value))
+          }
         />
         <SimulatorInput
           label="Stop Loss"
           type="number"
           value={stopConditions.stopLoss}
           step={0.01}
-          onChange={(value) => onStopConditionsChange('stopLoss', Number(value))}
+          onChange={(value) =>
+            onStopConditionsChange("stopLoss", Number(value))
+          }
         />
         <SimulatorInput
           label="Maximum Bets"
@@ -34,7 +44,9 @@ export function StopConditions({ stopConditions, onStopConditionsChange }: StopC
           value={stopConditions.maximumBets}
           min={1}
           step={1}
-          onChange={(value) => onStopConditionsChange('maximumBets', Number(value))}
+          onChange={(value) =>
+            onStopConditionsChange("maximumBets", Number(value))
+          }
         />
         <SimulatorInput
           label="Maximum Bet Size"
@@ -42,7 +54,9 @@ export function StopConditions({ stopConditions, onStopConditionsChange }: StopC
           value={stopConditions.maximumBetSize}
           min={1}
           step={0.01}
-          onChange={(value) => onStopConditionsChange('maximumBetSize', Number(value))}
+          onChange={(value) =>
+            onStopConditionsChange("maximumBetSize", Number(value))
+          }
         />
         <SimulatorInput
           label="Minimum Bankroll"
@@ -50,7 +64,9 @@ export function StopConditions({ stopConditions, onStopConditionsChange }: StopC
           value={stopConditions.minimumBankroll}
           min={1}
           step={0.01}
-          onChange={(value) => onStopConditionsChange('minimumBankroll', Number(value))}
+          onChange={(value) =>
+            onStopConditionsChange("minimumBankroll", Number(value))
+          }
         />
       </div>
     </SectionCard>

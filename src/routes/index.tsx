@@ -1,1 +1,1 @@
-export { AppRouter as AppRoutes } from '@app/router'
+export { AppRouter as AppRoutes } from "@app/router";

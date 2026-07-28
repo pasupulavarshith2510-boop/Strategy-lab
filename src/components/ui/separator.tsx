@@ -1,13 +1,13 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps } from "react";
 
-import { cn } from '@/lib/utils'
+import { cn } from "@/lib/utils";
 
 function Separator({
   className,
-  orientation = 'horizontal',
+  orientation = "horizontal",
   ...props
-}: ComponentProps<'div'> & {
-  orientation?: 'horizontal' | 'vertical'
+}: ComponentProps<"div"> & {
+  orientation?: "horizontal" | "vertical";
 }) {
   return (
     <div
@@ -15,13 +15,13 @@ function Separator({
       role="separator"
       aria-orientation={orientation}
       className={cn(
-        'shrink-0 bg-border',
-        orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px',
+        "shrink-0 bg-border",
+        orientation === "horizontal" ? "h-px w-full" : "h-full w-px",
         className,
       )}
       {...props}
     />
-  )
+  );
 }
 
-export { Separator }
+export { Separator };

@@ -1,4 +1,10 @@
-import { ArrowRight, BarChart3, PlayCircle, Sparkles, Target } from "lucide-react";
+import {
+  ArrowRight,
+  BarChart3,
+  PlayCircle,
+  Sparkles,
+  Target,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 

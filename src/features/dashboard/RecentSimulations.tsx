@@ -31,9 +31,7 @@ export function RecentSimulations() {
   return (
     <div className="rounded-2xl border border-white/10 bg-card/40 p-6 backdrop-blur-sm">
       <div className="mb-6 flex items-center justify-between">
-        <h2 className="text-xl font-semibold">
-          Recent Simulations
-        </h2>
+        <h2 className="text-xl font-semibold">Recent Simulations</h2>
 
         <button className="text-sm text-primary hover:underline">
           View All
@@ -52,9 +50,7 @@ export function RecentSimulations() {
               </div>
 
               <div>
-                <p className="font-medium">
-                  {simulation.name}
-                </p>
+                <p className="font-medium">{simulation.name}</p>
 
                 <p className="text-sm text-muted-foreground">
                   {simulation.strategy}
@@ -63,9 +59,7 @@ export function RecentSimulations() {
             </div>
 
             <div className="text-right">
-              <p className="text-sm">
-                {simulation.status}
-              </p>
+              <p className="text-sm">{simulation.status}</p>
 
               <p className="text-sm text-muted-foreground">
                 {simulation.profit}

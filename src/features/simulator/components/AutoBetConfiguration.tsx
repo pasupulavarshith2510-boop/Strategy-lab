@@ -1,15 +1,21 @@
-import { Button } from '@/components/ui/button';
+import { Button } from "@/components/ui/button";
 
-import type { AutoBetConfig } from '../types';
-import { SectionCard } from './SectionCard';
-import { SimulatorInput } from './SimulatorInput';
+import type { AutoBetConfig } from "../types";
+import { SectionCard } from "./SectionCard";
+import { SimulatorInput } from "./SimulatorInput";
 
 interface AutoBetConfigurationProps {
   autoBet: AutoBetConfig;
-  onAutoBetChange: <K extends keyof AutoBetConfig>(key: K, value: AutoBetConfig[K]) => void;
+  onAutoBetChange: <K extends keyof AutoBetConfig>(
+    key: K,
+    value: AutoBetConfig[K],
+  ) => void;
 }
 
-export function AutoBetConfiguration({ autoBet, onAutoBetChange }: AutoBetConfigurationProps) {
+export function AutoBetConfiguration({
+  autoBet,
+  onAutoBetChange,
+}: AutoBetConfigurationProps) {
   return (
     <SectionCard
       title="Auto Bet Configuration"
@@ -23,18 +29,20 @@ export function AutoBetConfiguration({ autoBet, onAutoBetChange }: AutoBetConfig
           min={1}
           step={1}
           disabled={autoBet.infiniteMode}
-          onChange={(value) => onAutoBetChange('numberOfBets', Number(value))}
+          onChange={(value) => onAutoBetChange("numberOfBets", Number(value))}
         />
 
         <div className="space-y-2">
           <p className="text-sm font-medium text-foreground">Infinite Mode</p>
           <Button
             type="button"
-            variant={autoBet.infiniteMode ? 'default' : 'outline'}
+            variant={autoBet.infiniteMode ? "default" : "outline"}
             size="sm"
-            onClick={() => onAutoBetChange('infiniteMode', !autoBet.infiniteMode)}
+            onClick={() =>
+              onAutoBetChange("infiniteMode", !autoBet.infiniteMode)
+            }
           >
-            {autoBet.infiniteMode ? 'Enabled' : 'Disabled'}
+            {autoBet.infiniteMode ? "Enabled" : "Disabled"}
           </Button>
         </div>
 
@@ -45,18 +53,18 @@ export function AutoBetConfiguration({ autoBet, onAutoBetChange }: AutoBetConfig
           min={0}
           step={10}
           description="Delay in milliseconds."
-          onChange={(value) => onAutoBetChange('delay', Number(value))}
+          onChange={(value) => onAutoBetChange("delay", Number(value))}
         />
 
         <div className="space-y-2">
           <p className="text-sm font-medium text-foreground">Auto Start</p>
           <Button
             type="button"
-            variant={autoBet.autoStart ? 'default' : 'outline'}
+            variant={autoBet.autoStart ? "default" : "outline"}
             size="sm"
-            onClick={() => onAutoBetChange('autoStart', !autoBet.autoStart)}
+            onClick={() => onAutoBetChange("autoStart", !autoBet.autoStart)}
           >
-            {autoBet.autoStart ? 'Enabled' : 'Disabled'}
+            {autoBet.autoStart ? "Enabled" : "Disabled"}
           </Button>
         </div>
       </div>

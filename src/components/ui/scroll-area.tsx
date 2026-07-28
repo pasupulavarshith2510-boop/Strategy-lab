@@ -1,16 +1,16 @@
-import * as React from 'react'
+import * as React from "react";
 
-import { cn } from '@/lib/utils'
+import { cn } from "@/lib/utils";
 
 function ScrollArea({
   className,
   children,
   ...props
-}: React.ComponentProps<'div'>) {
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="scroll-area"
-      className={cn('relative overflow-hidden', className)}
+      className={cn("relative overflow-hidden", className)}
       {...props}
     >
       <div
@@ -20,7 +20,7 @@ function ScrollArea({
         {children}
       </div>
     </div>
-  )
+  );
 }
 
-export { ScrollArea }
+export { ScrollArea };

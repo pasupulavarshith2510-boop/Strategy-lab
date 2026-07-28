@@ -2,7 +2,7 @@ interface SimulatorInputProps {
   label: string;
   value: string | number;
   onChange: (value: string) => void;
-  type?: 'number' | 'text';
+  type?: "number" | "text";
   min?: number;
   max?: number;
   step?: number;
@@ -15,7 +15,7 @@ export function SimulatorInput({
   label,
   value,
   onChange,
-  type = 'text',
+  type = "text",
   min,
   max,
   step,
@@ -37,7 +37,9 @@ export function SimulatorInput({
         disabled={disabled}
         className="w-full rounded-xl border border-white/10 bg-background/70 px-3 py-2.5 text-sm text-foreground transition focus:border-primary focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
       />
-      {description ? <p className="text-xs text-muted-foreground">{description}</p> : null}
+      {description ? (
+        <p className="text-xs text-muted-foreground">{description}</p>
+      ) : null}
     </label>
   );
 }
