@@ -46,6 +46,8 @@ export interface SimulationStatistics {
  * Final simulation output.
  */
 export interface SimulationResult {
+  config: SimulationConfig;
+
   finalBalance: number;
 
   totalProfit: number;
