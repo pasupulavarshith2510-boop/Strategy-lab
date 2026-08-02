@@ -1,4 +1,6 @@
 import { Play } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 
 const simulations = [
   {
@@ -28,31 +30,44 @@ const simulations = [
 ];
 
 export function RecentSimulations() {
-  return (
-    <div className="rounded-2xl border border-white/10 bg-card/40 p-6 backdrop-blur-sm">
-      <div className="mb-6 flex items-center justify-between">
-        <h2 className="text-xl font-semibold">Recent Simulations</h2>
+  const navigate = useNavigate();
 
-        <button className="text-sm text-primary hover:underline">
-          View All
-        </button>
+  return (
+    <section className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="text-sm font-medium uppercase tracking-[0.25em] text-zinc-500">
+            Activity
+          </p>
+          <h2 className="text-xl font-semibold text-white">Recent Simulations</h2>
+        </div>
+
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="text-blue-400"
+          onClick={() => navigate("/simulator")}
+        >
+          View Simulator
+        </Button>
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-3">
         {simulations.map((simulation) => (
           <div
             key={simulation.name}
-            className="flex items-center justify-between rounded-xl border border-white/5 bg-background/30 p-4 transition hover:border-primary/30"
+            className="flex flex-col gap-3 rounded-2xl border border-zinc-800 bg-zinc-950 p-4 transition hover:border-blue-500/30 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="flex items-center gap-4">
-              <div className="rounded-lg bg-primary/10 p-2 text-primary">
+              <div className="rounded-2xl bg-blue-600/10 p-3 text-blue-400">
                 <Play className="h-4 w-4" />
               </div>
 
               <div>
                 <p className="font-medium">{simulation.name}</p>
 
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-zinc-400">
                   {simulation.strategy}
                 </p>
               </div>
@@ -61,13 +76,13 @@ export function RecentSimulations() {
             <div className="text-right">
               <p className="text-sm">{simulation.status}</p>
 
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-zinc-400">
                 {simulation.profit}
               </p>
             </div>
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

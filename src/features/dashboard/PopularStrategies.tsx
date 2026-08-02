@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const strategies = [
   {
@@ -39,22 +40,22 @@ function getRiskClasses(risk: string) {
 }
 
 export function PopularStrategies() {
+  const navigate = useNavigate();
+
   return (
-    <section className="rounded-2xl border border-white/10 bg-card/40 p-6 backdrop-blur-sm">
-      <div className="mb-6 flex items-center justify-between">
-        <div>
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
-            Library
-          </p>
-          <h2 className="text-xl font-semibold">Popular Strategies</h2>
-        </div>
+    <section className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
+      <div className="mb-6">
+        <p className="text-sm font-medium uppercase tracking-[0.25em] text-zinc-500">
+          Library
+        </p>
+        <h2 className="text-xl font-semibold text-white">Popular Strategies</h2>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-4">
         {strategies.map((strategy) => (
           <div
             key={strategy.title}
-            className="rounded-2xl border border-white/10 bg-background/30 p-5 transition-all duration-200 hover:border-primary/30"
+            className="rounded-2xl border border-zinc-800 bg-zinc-950 p-5 transition duration-200 hover:border-blue-600/30"
           >
             <div className="mb-4 flex items-center justify-between">
               <span
@@ -68,11 +69,15 @@ export function PopularStrategies() {
             </div>
 
             <h3 className="font-semibold">{strategy.title}</h3>
-            <p className="mt-2 text-sm text-muted-foreground">
+            <p className="mt-2 text-sm text-zinc-400">
               {strategy.description}
             </p>
 
-            <button className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary transition hover:gap-3">
+            <button
+              type="button"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary transition hover:gap-3"
+              onClick={() => navigate("/library")}
+            >
               Open
               <ArrowUpRight className="h-4 w-4" />
             </button>

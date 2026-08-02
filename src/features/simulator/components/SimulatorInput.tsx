@@ -35,10 +35,10 @@ export function SimulatorInput({
         step={step}
         placeholder={placeholder}
         disabled={disabled}
-        className="w-full rounded-xl border border-white/10 bg-background/70 px-3 py-2.5 text-sm text-foreground transition focus:border-primary focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2.5 text-sm text-zinc-100 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 disabled:cursor-not-allowed disabled:opacity-60"
       />
       {description ? (
-        <p className="text-xs text-muted-foreground">{description}</p>
+        <p className="text-xs text-zinc-400">{description}</p>
       ) : null}
     </label>
   );

@@ -6,13 +6,10 @@ interface ResultsCardProps {
 
 export function ResultsCard({ result }: ResultsCardProps) {
   return (
-    <section className="rounded-2xl border border-white/10 bg-card/40 p-6 shadow-sm backdrop-blur-sm">
+    <section className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
       <div className="mb-6">
-        <h2 className="text-2xl font-bold tracking-tight">
-          Simulation Results
-        </h2>
-
-        <p className="mt-2 text-sm text-muted-foreground">
+        <h2 className="text-2xl font-semibold text-white">Simulation Results</h2>
+        <p className="mt-2 text-sm text-zinc-400">
           Summary of the completed simulation.
         </p>
       </div>
@@ -48,12 +45,9 @@ interface MetricProps {
 
 function Metric({ label, value }: MetricProps) {
   return (
-    <div className="rounded-xl border border-white/10 bg-background/40 p-4">
-      <p className="text-xs uppercase tracking-wide text-muted-foreground">
-        {label}
-      </p>
-
-      <p className="mt-2 text-2xl font-semibold">{value}</p>
+    <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-4">
+      <p className="text-xs uppercase tracking-[0.2em] text-zinc-500">{label}</p>
+      <p className="mt-2 text-2xl font-semibold text-white">{value}</p>
     </div>
   );
 }

@@ -52,9 +52,11 @@ export function SimulatorPage() {
     useState<SimulationConfig>(initialConfig);
 
   const [statusMessage, setStatusMessage] = useState(
-    "Configuration ready for the next milestone.",
+    "Ready to simulate your strategy.",
   );
 
+  const [isRunning, setIsRunning] = useState(false);
+  const [runError, setRunError] = useState<string | null>(null);
   const [result, setResult] = useState<SimulationResult | null>(null);
 
   const validationErrors = useMemo(() => {
@@ -149,30 +151,31 @@ export function SimulatorPage() {
   };
 
   const handleRun = () => {
-    if (!isValid) return;
+    if (!isValid || isRunning) return;
+
+    setRunError(null);
+    setIsRunning(true);
 
     try {
-      console.log("1. Button clicked");
-
       const simulationResult = SimulationEngine.run(configuration);
-
-      console.log("2. Engine result:", simulationResult);
-
       setResult(simulationResult);
-
-      console.log("3. State updated");
-
       setStatusMessage(
         `Simulation completed. ${simulationResult.totalBets} bets executed.`,
       );
     } catch (error) {
-      console.error("Simulation failed:", error);
+      setRunError(
+        error instanceof Error
+          ? error.message
+          : "An unexpected error occurred while running the simulation.",
+      );
+    } finally {
+      setIsRunning(false);
     }
   };
 
   return (
     <main className="space-y-8">
-      <section className="rounded-2xl border border-white/10 bg-card/40 p-8 shadow-sm backdrop-blur-sm">
+      <section className="rounded-2xl border border-zinc-800 bg-zinc-950 p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="mb-2 text-sm font-medium uppercase tracking-[0.2em] text-primary">
@@ -183,7 +186,7 @@ export function SimulatorPage() {
               Configure the dice simulator experience.
             </h1>
 
-            <p className="mt-4 text-muted-foreground">
+            <p className="mt-4 text-zinc-400">
               This interface captures a single configuration object for the
               upcoming simulation engine. Every input updates the shared state
               immediately.
@@ -236,11 +239,30 @@ export function SimulatorPage() {
         <RunSimulationCard
           configuration={configuration}
           isValid={isValid}
+          isRunning={isRunning}
           onRun={handleRun}
         />
 
-        {result && <ResultsCard result={result} />}
-        {result && <BetHistoryTable history={result.history} />}
+        {runError ? (
+          <section className="rounded-2xl border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive">
+            <p className="font-semibold">Simulation error</p>
+            <p className="mt-2">{runError}</p>
+          </section>
+        ) : null}
+
+        {result ? (
+          <>
+            <ResultsCard result={result} />
+            <BetHistoryTable history={result.history} />
+          </>
+        ) : (
+          <section className="rounded-2xl border border-zinc-800 bg-zinc-950 p-6 text-sm text-zinc-400">
+            <p className="font-semibold text-white">No simulation results yet</p>
+            <p className="mt-2">
+              Run a simulation to see detailed strategy performance and bet history.
+            </p>
+          </section>
+        )}
       </div>
     </main>
   );

@@ -12,16 +12,16 @@ export function BetHistoryTable({ history }: BetHistoryTableProps) {
       title="Bet History"
       description="Detailed log of every simulated bet."
     >
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-white/10 text-left">
-              <th className="p-3">#</th>
-              <th className="p-3">Bet</th>
-              <th className="p-3">Roll</th>
-              <th className="p-3">Result</th>
-              <th className="p-3">Profit</th>
-              <th className="p-3">Balance</th>
+      <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-950">
+        <table className="min-w-full text-left text-sm text-zinc-200">
+          <thead className="bg-zinc-900">
+            <tr>
+              <th className="px-4 py-3 font-medium text-zinc-400">#</th>
+              <th className="px-4 py-3 font-medium text-zinc-400">Bet</th>
+              <th className="px-4 py-3 font-medium text-zinc-400">Roll</th>
+              <th className="px-4 py-3 font-medium text-zinc-400">Result</th>
+              <th className="px-4 py-3 font-medium text-zinc-400">Profit</th>
+              <th className="px-4 py-3 font-medium text-zinc-400">Balance</th>
             </tr>
           </thead>
 

@@ -22,11 +22,11 @@ function ParameterRow({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-background/40 p-4">
+    <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-4">
       <div className="mb-3">
         <p className="text-sm font-medium text-foreground">{label}</p>
         {description ? (
-          <p className="mt-1 text-xs text-muted-foreground">{description}</p>
+          <p className="mt-1 text-xs text-zinc-400">{description}</p>
         ) : null}
       </div>
       {children}
@@ -152,7 +152,7 @@ export function StrategyParameters({
         );
       default:
         return (
-          <div className="rounded-2xl border border-dashed border-white/10 bg-background/40 p-6 text-sm text-muted-foreground">
+          <div className="rounded-2xl border border-dashed border-zinc-800 bg-zinc-950 p-6 text-sm text-zinc-400">
             Flat betting uses no additional parameters.
           </div>
         );

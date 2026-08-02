@@ -59,7 +59,7 @@ export function StrategySelector({
               className={`rounded-2xl border p-4 text-left transition ${
                 active
                   ? "border-primary bg-primary/10 shadow-sm"
-                  : "border-white/10 bg-background/40 hover:border-primary/30 hover:bg-card/70"
+                  : "border-zinc-800 bg-zinc-950 hover:border-primary/30 hover:bg-zinc-900"
               }`}
             >
               <div className="flex items-center justify-between">
@@ -72,7 +72,7 @@ export function StrategySelector({
                   </span>
                 ) : null}
               </div>
-              <p className="mt-2 text-sm text-muted-foreground">
+              <p className="mt-2 text-sm text-zinc-400">
                 {strategy.description}
               </p>
             </button>

@@ -1,30 +1,32 @@
 import { cva } from "class-variance-authority";
 
 export const buttonVariants = cva(
-  'inline-flex shrink-0 items-center justify-center gap-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4',
+  'inline-flex shrink-0 items-center justify-center gap-2 rounded-xl text-sm font-medium whitespace-nowrap transition-colors outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4',
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        default:
+          'bg-blue-600 text-white hover:bg-blue-500 focus-visible:ring-blue-500/50',
         outline:
-          "border border-border bg-background/50 hover:bg-accent hover:text-accent-foreground",
+          'border border-zinc-800 bg-zinc-950 text-zinc-100 hover:bg-zinc-900 hover:text-white',
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
+          'bg-zinc-800 text-zinc-100 hover:bg-zinc-700',
+        ghost:
+          'bg-transparent text-zinc-100 hover:bg-zinc-900 hover:text-white',
         destructive:
-          "bg-destructive/10 text-destructive hover:bg-destructive/20",
-        link: "text-primary underline-offset-4 hover:underline",
+          'bg-red-600 text-white hover:bg-red-500 focus-visible:ring-red-500/50',
+        link: 'text-blue-500 underline-offset-4 hover:text-blue-400',
       },
       size: {
-        default: "h-9 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-10 rounded-md px-6",
-        icon: "size-9",
+        default: 'h-10 px-4',
+        sm: 'h-9 rounded-lg px-3 text-xs',
+        lg: 'h-11 rounded-xl px-6',
+        icon: 'h-10 w-10 rounded-full p-0',
       },
     },
     defaultVariants: {
-      variant: "default",
-      size: "default",
+      variant: 'default',
+      size: 'default',
     },
   },
 );

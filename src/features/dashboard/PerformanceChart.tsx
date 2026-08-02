@@ -13,21 +13,21 @@ export function PerformanceChart() {
     .join(" ");
 
   return (
-    <section className="rounded-2xl border border-white/10 bg-card/40 p-6 backdrop-blur-sm transition-all duration-200 hover:border-primary/30">
-      <div className="mb-6 flex items-center justify-between">
+    <section className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6 transition duration-200 hover:border-blue-600/40">
+      <div className="mb-6 flex items-center justify-between gap-4">
         <div>
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
+          <p className="text-sm font-medium uppercase tracking-[0.25em] text-zinc-500">
             Insights
           </p>
-          <h2 className="text-xl font-semibold">Weekly Performance</h2>
+          <h2 className="text-xl font-semibold text-white">Weekly Performance</h2>
         </div>
 
-        <div className="rounded-lg bg-primary/10 p-2 text-primary">
+        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600/10 text-blue-400">
           <TrendingUp className="h-5 w-5" />
         </div>
       </div>
 
-      <div className="rounded-2xl border border-white/10 bg-background/30 p-4">
+      <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-4">
         <svg viewBox="0 0 360 120" className="h-48 w-full">
           <defs>
             <linearGradient
@@ -81,7 +81,7 @@ export function PerformanceChart() {
           })}
         </svg>
 
-        <div className="mt-2 grid grid-cols-7 gap-2 text-center text-sm text-muted-foreground">
+        <div className="mt-2 grid grid-cols-7 gap-2 text-center text-sm text-zinc-400">
           {labels.map((label) => (
             <span key={label}>{label}</span>
           ))}

@@ -75,13 +75,13 @@ export class ErrorBoundary extends Component<
     return (
       <div
         role="alert"
-        className="flex min-h-screen items-center justify-center bg-background px-6 py-12 text-center"
+        className="flex min-h-screen items-center justify-center bg-zinc-950 px-6 py-12 text-center"
       >
-        <div className="max-w-md rounded-lg border border-border bg-card p-8 shadow-sm">
+        <div className="max-w-md rounded-2xl border border-zinc-800 bg-zinc-950 p-8 shadow-sm">
           <h1 className="text-xl font-semibold text-foreground">
             Something went wrong
           </h1>
-          <p className="mt-3 text-sm text-muted-foreground">
+          <p className="mt-3 text-sm text-zinc-400">
             The application hit an unexpected error. You can try refreshing or
             resetting the current view.
           </p>
