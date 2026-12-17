@@ -1,47 +1,49 @@
-import { useEffect } from "react";
+import { navigation } from "./navigation";
+import { useEffect, useRef } from "react";
 import { Menu } from "lucide-react";
 import { useLocation } from "react-router-dom";
-
-import { Button } from "@/components/ui/button";
-import { APP_NAME, NAV_ITEMS } from "@/lib/constants";
-import { useLayoutStore } from "@/state/layout-store";
+import { APP_CONFIG } from "@/config/app";
+import { Sidebar, Wordmark } from "./Sidebar";
 
 export function TopNav() {
-  const location = useLocation();
-  const { setMobileSidebarOpen } = useLayoutStore();
-
-  const currentPage =
-    NAV_ITEMS.find((item) =>
-      item.href === "/"
-        ? location.pathname === "/"
-        : location.pathname.startsWith(item.href),
-    )?.title ?? APP_NAME;
+  const menu = useRef<HTMLDialogElement>(null);
+  const { pathname } = useLocation();
+  const close = () => menu.current?.close();
 
   useEffect(() => {
-    document.title = `${currentPage} | ${APP_NAME}`;
-  }, [currentPage]);
+    const page = navigation.find(({ href }) => href === pathname);
+    document.title = page
+      ? page.title + " | " + APP_CONFIG.name
+      : APP_CONFIG.name;
+    close();
+  }, [pathname]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 821px)");
+    desktop.addEventListener("change", close);
+    return () => desktop.removeEventListener("change", close);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-20 border-b border-zinc-800 bg-zinc-950/95 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-4 md:px-6">
-        <div className="flex items-center gap-3">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden text-zinc-300 hover:bg-zinc-900"
-            onClick={() => setMobileSidebarOpen(true)}
-            aria-label="Open navigation menu"
-          >
-            <Menu className="size-5" />
-          </Button>
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.3em] text-zinc-500">
-              {APP_NAME}
-            </p>
-            <h2 className="text-xl font-semibold text-white">{currentPage}</h2>
-          </div>
-        </div>
-      </div>
+    <header className="mobile-bar">
+      <button
+        type="button"
+        aria-label="Open navigation menu"
+        aria-haspopup="dialog"
+        onClick={() => menu.current?.showModal()}
+      >
+        <Menu size={21} aria-hidden />
+      </button>
+      <Wordmark />
+      <dialog
+        ref={menu}
+        aria-label="Navigation"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) close();
+        }}
+      >
+        <Sidebar onNavigate={close} />
+      </dialog>
     </header>
   );
 }

@@ -1,0 +1,45 @@
+# Simulation model and architecture
+
+## Probability and accounting
+
+Win chance and edge are percentages on a 0.01 percentage-point grid. With chance p and edge h written as fractions, the expected gross payout per unit is 1 − h. The gross multiplier on a win is (1 − h) / p. Net is stake × (multiplier − 1) on a win and −stake on a loss. This requires 0 < p < 1, h ≥ 0 and p + h < 1. The default h is 0.01. Conditional on the chosen stake, the theoretical net expectation before rounding is −h × stake. A progression can change exposure and tail risk without changing the ticket probability.
+
+The engine draws one of 10,000 tickets, 0 through 9,999. Let k be chance in hundredths of a percentage point. Under wins on ticket < k. Over wins on ticket ≥ 10,000 − k. The displayed roll is ticket / 100. Exactly k tickets win in either direction.
+
+The effective seed is trimmed input or a browser UUID. Trial indices start at zero. Four FNV-1a-style passes over the trial index, separator and seed, with distinct initial words and avalanche mixing, initialize xoshiro128**. The generator rejects unsigned words at or above 4,294,960,000 before reducing modulo 10,000. This removes modulo bias. Pseudorandom trial streams are modeled as independent. The generator provides repeatability, with no guarantee of cryptographic unpredictability or formal stream disjointness.
+
+Amounts entered in the form have up to four decimal places and a 100 million unit ceiling. The ledger stores integer ticks of 0.0001 unit. Positive stake requests are rounded using JavaScript Math.round after scaling. Strategy state arithmetic uses binary floating point. Winning net uses an integer ratio of basis points, rounding half ticks upward. Large products use BigInt division. The engine checks the potential winning balance and cumulative wager against 10¹⁵ ticks before drawing. It stops for an invalid or sub-tick request. Ledger sums are exact in ticks. Convert exported decimals back to ticks for exact reconciliation. Display precision affects formatting only.
+
+For a fixed stake s, payout rounding shifts the per-round expectation by at most p × 0.00005 units. This can be important for tiny stakes. A winning event can have zero rounded net. Losses never exceed the available balance. Each trial satisfies wins + losses = completed rounds and ending balance = starting balance + cumulative net.
+
+## Rules and termination
+
+The simulator parses a fresh strict Zod snapshot, records the effective seed, freezes the snapshot and instantiates fresh strategy state for each trial. The registry in `src/simulation/strategies/StrategyFactory.ts` accepts only trusted model identifiers.
+
+| Model        | State transition and limitation                                                                                                                                                                 |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Flat Betting | Always request the base stake. Variability increases with exposure.                                                                                                                             |
+| Martingale   | Multiply after loss, reset after win. Loss streaks can exhaust a finite bankroll quickly.                                                                                                       |
+| Fibonacci    | Step forward through 1, 1, 2, 3, 5, … after a loss. A win resets or steps back two, floored at index zero.                                                                                      |
+| D’Alembert   | Add the configured increment after loss. Subtract the decrement after a win with a base-stake floor. Stakes can drift upward.                                                                   |
+| Kelly        | For assumed chance q and gross multiplier m, request balance × fraction × max(0, (m q − 1)/(m − 1)). Nonpositive assumed edge stops. q affects sizing only. An optimistic q can amplify losses. |
+
+Round count is the horizon per trial. A positive round limit shortens it. Zero disables optional stops. Before a roll, check the balance floor, empty balance, strategy decision, stake precision, maximum stake, available funds and potential numeric overflow. After settlement, the first applicable condition wins in the order target gain, stop loss, balance floor, depletion. A final settled loss can overshoot a stop. A graph stop acts at the next decision. A tie between the round limit and horizon is reported as completion. Cancellation and timeout discard the entire unfinished job.
+
+Graph v1 accepts up to 64 nodes and 192 edges. Its strict schema requires one initial node, connected reachable nodes, named outputs with one destination each, a progression and no cycles. Conditions inspect current balance, stake, completed rounds or consecutive losses. Updates set, reset, add or multiply the stake. Each decision starts at the initial node and ends at a progression or stop. Model nodes have private state, advance on visits and use the immediately previous outcome. The graph compiler builds lookup tables once. Each trial receives fresh state. Imported data cannot install JavaScript. To extend the trusted registry, add a typed model, parameter validation, documentation, UI controls and deterministic fixtures.
+
+## Statistical estimands
+
+- The unit of analysis for net outcome is one trial. Every trial contributes one terminal net, including zero-round stops. Median and percentiles interpolate at (n − 1) × p in sorted outcomes. Sample variance divides by n − 1. Standard deviation is its square root.
+- The 95% interval for the population mean is the sample mean ± 1.96 × sample SD / √n. Variance, SD and interval are unavailable for fewer than two trials. Small samples and heavy tails can distort this approximation. Multiplying n by four roughly halves standard error under stable variance.
+- Pooled win rate divides wins by completed rounds. Zero rounds gives an unavailable rate. Expected wins and expected net use the realized round count and total exposure as theoretical benchmarks. With adaptive stops these are random quantities.
+- Maximum drawdown is the largest peak-to-subsequent-balance decline in units, including the starting balance. Empirical ruin is the share of trials whose minimum reaches or falls below the configured threshold. It includes recoveries. An unaffordable next stake can end a path above that threshold. Streaks run across consecutive like events within a trial, including the last run. Bin 100 pools all lengths at least 100.
+- Controlled comparisons preserve each strategy and replace all other simulation inputs with the first selection. Common draws reduce irrelevant variation. The displayed intervals are marginal. They cannot establish a significant paired difference. The grid shares draws across cells within each of two seed families, E- and V-. An absolute difference above 1.96 × √((s²E + s²V)/n) flags instability. Multiple comparisons and repeated use of validation data can generate false discoveries.
+
+## Runtime and storage
+
+React Router lazy-loads eight routes. Tailwind and shared CSS tokens style the shell. Zustand coordinates preferences and records. The browser creates one dedicated module worker per active batch. Typed messages carry a job ID. A batch serializes at most 32 configurations, 1–5,000 trials each, 1–1,000,000 rounds per trial and 10 million requested rounds in total. Users can lower that ceiling. The worker reports progress at trial boundaries or every 16,384 rounds, throttled to 60 ms. Progress includes skipped work in stopped trials. Cancellation, navigation, timeout at 60 seconds and worker errors terminate the worker. Restart creates a new worker and ignores stale messages.
+
+Per-trial summaries, full-stream counts and streak histograms are retained. Only trial one stores round rows at stride ceil(effective horizon / 2,000), plus the final row. Charts can miss intermediate extrema. Full-stream drawdowns and stops remain exact. JSON reports include the config and methodology. CSV exports contain engine-generated numeric fields and closed enums.
+
+IndexedDB version 2 has experiments, graphs and settings stores. Writes are serialized and restore uses one transaction. The workspace holds 100 experiments and 200 strategies. Corrupt records are skipped with a warning. Quota failures leave existing stored records intact. Backup version 1 contains experiments and graphs. Migration supplies default preferences and an empty comparison. Import accepts compatible engine 2.0.0 records, checks IDs and schemas, and replays results in a cancellable worker before confirmation. A backup is capped at 192 MiB and a standalone graph at 1 MiB. Backup verification can take longer than a simulation because it rechecks each saved job. A graph saved inside an experiment remains available for reruns if its library entry is removed.

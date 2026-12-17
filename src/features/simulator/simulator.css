@@ -1,0 +1,83 @@
+.config-form {
+  min-width: 0;
+  display: grid;
+  gap: 1rem;
+}
+.config-form legend {
+  font-size: 1.05rem;
+  font-weight: 630;
+  margin-bottom: 1rem;
+}
+.config-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.config-row .seed {
+  grid-column: span 2;
+}
+.config-row .seed input {
+  flex: 1;
+  min-width: 0;
+}
+.config-form details {
+  padding-block: 1rem;
+  border-block: 1px solid var(--border);
+}
+.config-form details p {
+  margin-bottom: 0.8rem;
+}
+.config-form [aria-invalid="true"] {
+  border-color: var(--danger);
+}
+@media (max-width: 740px) {
+  .config-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+@media (max-width: 349px) {
+  .config-row {
+    grid-template-columns: 1fr;
+  }
+  .config-row .seed {
+    grid-column: auto;
+  }
+}
+.probability {
+  font-size: 0.87rem;
+}
+.probability strong {
+  color: var(--positive);
+}
+.probability span {
+  float: right;
+  color: var(--muted);
+}
+.ticket-scale {
+  height: 7px;
+  background: var(--control-border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 0.5rem 0;
+}
+.ticket-scale div {
+  background: var(--positive);
+  height: 100%;
+}
+@media (min-width: 1024px) {
+  .config-row:first-of-type {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 510px) {
+  .config-row label:has(select) {
+    grid-column: 1 / -1;
+  }
+  .probability span {
+    display: block;
+    float: none;
+  }
+}

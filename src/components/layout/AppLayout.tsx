@@ -1,46 +1,57 @@
-import { Outlet } from "react-router-dom";
-
-import { Sidebar } from "@/components/layout/Sidebar";
-import { TopNav } from "@/components/layout/TopNav";
-import { cn } from "@/lib/utils";
-import { useLayoutStore } from "@/state/layout-store";
+import { useLayoutEffect, useRef } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+import { useLab } from "@/state/lab";
+import { Sidebar } from "./Sidebar";
+import { TopNav } from "./TopNav";
 
 export function AppLayout() {
-  const { mobileSidebarOpen, setMobileSidebarOpen } = useLayoutStore();
+  const { preferences, ready, error, dismiss } = useLab();
+  const { pathname } = useLocation();
+  const main = useRef<HTMLElement>(null);
+  const previous = useRef(pathname);
+
+  useLayoutEffect(() => {
+    const { theme, reduced } = preferences;
+    const root = document.documentElement;
+    const light = window.matchMedia("(prefers-color-scheme: light)");
+    const apply = () => {
+      const isLight =
+        theme === "light" || (theme === "system" && light.matches);
+      root.classList.toggle("dark", !isLight);
+      root.classList.toggle("light", isLight);
+      root.classList.toggle("reduce-motion", reduced);
+    };
+    apply();
+    light.addEventListener("change", apply);
+    return () => light.removeEventListener("change", apply);
+  }, [preferences.theme, preferences.reduced]);
+
+  useLayoutEffect(() => {
+    if (previous.current === pathname) return;
+    previous.current = pathname;
+    window.scrollTo(0, 0);
+    main.current?.focus({ preventScroll: true });
+  }, [pathname]);
 
   return (
-    <div className="relative min-h-screen bg-zinc-950 text-zinc-100">
-      <div className="relative flex min-h-screen">
-        <div className="hidden md:flex">
-          <Sidebar />
-        </div>
-
-        {mobileSidebarOpen ? (
-          <button
-            type="button"
-            aria-label="Close navigation menu"
-            className="fixed inset-0 z-30 bg-black/50 md:hidden"
-            onClick={() => setMobileSidebarOpen(false)}
-          />
-        ) : null}
-
-        <div
-          className={cn(
-            "fixed inset-y-0 left-0 z-40 w-72 transition-transform duration-200 ease-in-out md:hidden",
-            mobileSidebarOpen ? "translate-x-0" : "-translate-x-full",
-          )}
-        >
-          <Sidebar onNavigate={() => setMobileSidebarOpen(false)} />
-        </div>
-
-        <div className="flex min-h-screen min-w-0 flex-1 flex-col">
-          <TopNav />
-          <main className="flex-1 p-4 md:p-6">
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-6 shadow-none">
-              <Outlet />
+    <div className="app-shell">
+      <a href="#content" className="skip-link">
+        Skip to content
+      </a>
+      <Sidebar />
+      <div className="workspace">
+        <TopNav />
+        <main ref={main} id="content" tabIndex={-1}>
+          {error && (
+            <div className="storage-alert error" role="alert">
+              {error}
+              <button type="button" onClick={dismiss}>
+                Dismiss
+              </button>
             </div>
-          </main>
-        </div>
+          )}
+          {ready ? <Outlet /> : <p role="status">Loading workspace…</p>}
+        </main>
       </div>
     </div>
   );
