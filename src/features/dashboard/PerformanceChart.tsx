@@ -1,92 +1,112 @@
-import { TrendingUp } from "lucide-react";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ReferenceLine,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import type { RecentProps } from "./RecentSimulations";
 
-const weeklyData = [42, 58, 52, 70, 64, 78, 74];
-const labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const axis = {
+  stroke: "var(--muted)",
+  fontSize: 11,
+  axisLine: false,
+  tickLine: false,
+};
+const compact = new Intl.NumberFormat(undefined, {
+  notation: "compact",
+  maximumSignificantDigits: 3,
+});
 
-export function PerformanceChart() {
-  const points = weeklyData
-    .map((value, index) => {
-      const x = 18 + index * 48;
-      const y = 104 - value;
-      return `${x},${y}`;
-    })
-    .join(" ");
-
+export function PerformanceChart({ recent, precision }: RecentProps) {
+  const data = recent.map(({ experiment, meanNet, ruinRate }, i) => ({
+    label: "#" + (i + 1),
+    name: experiment.name,
+    meanNet,
+    ruinRate,
+  }));
   return (
-    <section className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6 transition duration-200 hover:border-blue-600/40">
-      <div className="mb-6 flex items-center justify-between gap-4">
-        <div>
-          <p className="text-sm font-medium uppercase tracking-[0.25em] text-zinc-500">
-            Insights
-          </p>
-          <h2 className="text-xl font-semibold text-white">Weekly Performance</h2>
-        </div>
-
-        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600/10 text-blue-400">
-          <TrendingUp className="h-5 w-5" />
-        </div>
-      </div>
-
-      <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-4">
-        <svg viewBox="0 0 360 120" className="h-48 w-full">
-          <defs>
-            <linearGradient
-              id="performanceGradient"
-              x1="0%"
-              y1="0%"
-              x2="100%"
-              y2="0%"
+    <div className="dash-charts">
+      {(["meanNet", "ruinRate"] as const).map((metric) => {
+        const risk = metric === "ruinRate";
+        const title = risk ? "Risk of ruin" : "Mean net per trial";
+        const empty = data.every((row) => !row[metric]);
+        return (
+          <section key={metric}>
+            <h2>{title}</h2>
+            <p>
+              {risk
+                ? "Trials reaching or falling below their ruin threshold."
+                : "Net units per trial. Numbers match the experiments below."}
+            </p>
+            {empty && (
+              <p>
+                {risk
+                  ? "No trials reached the threshold."
+                  : "All means are zero."}
+              </p>
+            )}
+            <ResponsiveContainer
+              width="100%"
+              height={180}
+              minWidth={1}
+              initialDimension={{ width: 320, height: 180 }}
             >
-              <stop offset="0%" stopColor="#7c3aed" />
-              <stop offset="100%" stopColor="#38bdf8" />
-            </linearGradient>
-          </defs>
-
-          {[20, 40, 60, 80, 100].map((line) => (
-            <line
-              key={line}
-              x1="12"
-              x2="348"
-              y1={line}
-              y2={line}
-              stroke="rgba(255,255,255,0.08)"
-              strokeDasharray="4 4"
-            />
-          ))}
-
-          <polyline
-            fill="none"
-            stroke="url(#performanceGradient)"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            points={points}
-          />
-
-          {weeklyData.map((value, index) => {
-            const x = 18 + index * 48;
-            const y = 104 - value;
-
-            return (
-              <circle
-                key={`${labels[index]}-${value}`}
-                cx={x}
-                cy={y}
-                r="4"
-                fill="#0f172a"
-                stroke="#7c3aed"
-                strokeWidth="2"
-              />
-            );
-          })}
-        </svg>
-
-        <div className="mt-2 grid grid-cols-7 gap-2 text-center text-sm text-zinc-400">
-          {labels.map((label) => (
-            <span key={label}>{label}</span>
-          ))}
-        </div>
-      </div>
-    </section>
+              <BarChart
+                data={data}
+                title={title}
+                margin={{ top: 8, right: 10 }}
+              >
+                <CartesianGrid vertical={false} stroke="var(--border)" />
+                <XAxis {...axis} dataKey="label" interval={0} />
+                <YAxis
+                  {...axis}
+                  width={54}
+                  tickFormatter={(n) => compact.format(n) + (risk ? "%" : "")}
+                  domain={
+                    risk
+                      ? [0, 100]
+                      : empty
+                        ? [-1, 1]
+                        : [
+                            (n: number) => Math.min(0, n),
+                            (n: number) => Math.max(0, n),
+                          ]
+                  }
+                />
+                <ReferenceLine y={0} stroke="var(--control-border)" />
+                <Tooltip
+                  isAnimationActive={false}
+                  cursor={{ fill: "var(--raised)" }}
+                  contentStyle={{
+                    backgroundColor: "var(--card)",
+                    borderColor: "var(--border)",
+                    borderRadius: 8,
+                    maxWidth: 190,
+                    overflowWrap: "anywhere",
+                    whiteSpace: "normal",
+                  }}
+                  itemStyle={{ color: "var(--foreground)" }}
+                  labelFormatter={(_, entries) => entries[0]?.payload?.name}
+                  formatter={(value) =>
+                    Number(value).toFixed(precision) + (risk ? "%" : " units")
+                  }
+                />
+                <Bar
+                  isAnimationActive={false}
+                  maxBarSize={48}
+                  dataKey={metric}
+                  name={risk ? "Ruin" : "Mean net"}
+                  fill={risk ? "var(--danger)" : "var(--accent)"}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </section>
+        );
+      })}
+    </div>
   );
 }

@@ -1,0 +1,46 @@
+.library-filter {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.library-filter label {
+  flex: 1 1 12rem;
+}
+.library-filter label:first-child {
+  flex-grow: 2;
+}
+.strategy-library [role="status"] {
+  margin-block: 1rem;
+}
+.library-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 370px), 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+.library-cards small {
+  display: block;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.library-cards dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-top: 0.6rem;
+}
+.library-cards ol {
+  padding-inline-start: 1.25rem;
+  list-style: decimal;
+  margin-top: 0.65rem;
+}
+.library-cards .actions + .actions {
+  margin-top: 0.65rem;
+}
+.library-cards .actions + .actions button {
+  font-size: 0.8rem;
+  padding: 0.35rem 0.6rem;
+}

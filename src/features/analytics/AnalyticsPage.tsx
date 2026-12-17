@@ -1,38 +1,99 @@
+import { useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useLab } from "@/state/lab";
+import { Report } from "./Report";
+
 export function AnalyticsPage() {
+  const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
+  const { experiments, deleteExperiment, ready } = useLab();
+  const [deleting, setDeleting] = useState(false);
+  const id = params.get("id") ?? experiments[0]?.id;
+  const selected = experiments.find((e) => e.id === id);
+
+  async function remove() {
+    if (
+      !selected ||
+      !window.confirm(
+        `Delete “${selected.name}” and all its results? This cannot be undone.`,
+      )
+    )
+      return;
+    setDeleting(true);
+    try {
+      if (await deleteExperiment(selected.id)) setParams({}, { replace: true });
+    } finally {
+      setDeleting(false);
+    }
+  }
+
   return (
-    <main className="space-y-8">
-      <section className="rounded-2xl border border-zinc-800 bg-zinc-950 p-8">
-        <div className="max-w-3xl space-y-4">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
-            Analytics Overview
-          </p>
-          <h1 className="text-4xl font-bold tracking-tight">
-            Understand strategy performance at a deeper level.
-          </h1>
-          <p className="text-zinc-400">
-            Use analytics to track simulation outcome distributions, winning
-            patterns and comparative performance metrics.
-          </p>
-        </div>
-      </section>
-
-      <section className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-6">
-          <h2 className="text-xl font-semibold text-white">Performance metrics</h2>
-          <p className="mt-3 text-sm text-zinc-400">
-            Review overall win rates, bankroll growth and result stability over
-            multiple runs.
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-6">
-          <h2 className="text-xl font-semibold text-white">Trend analysis</h2>
-          <p className="mt-3 text-sm text-zinc-400">
-            Identify which strategies perform consistently and which rely on
-            short-term streaks.
-          </p>
-        </div>
-      </section>
-    </main>
+    <div>
+      <h1>Analytics</h1>
+      {!ready ? (
+        <p role="status">Loading saved experiments…</p>
+      ) : !experiments.length ? (
+        <section>
+          <h2>No saved experiments</h2>
+          <p>Run a simulation and save it to review results here.</p>
+          <div className="actions">
+            <Link className="primary" to="/simulator">
+              Open simulator
+            </Link>
+          </div>
+        </section>
+      ) : (
+        <>
+          <section>
+            <div className="actions report-filters">
+              <label>
+                Saved experiment
+                <select
+                  disabled={deleting}
+                  value={selected?.id ?? ""}
+                  onChange={(e) => setParams({ id: e.target.value })}
+                >
+                  {!selected && (
+                    <option disabled value="">
+                      Select an experiment
+                    </option>
+                  )}
+                  {experiments.map((e) => (
+                    <option key={e.id} value={e.id}>
+                      {e.name} · {new Date(e.created).toLocaleString()}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {selected && (
+                <>
+                  <button
+                    type="button"
+                    className="primary"
+                    onClick={() =>
+                      navigate("/simulator", {
+                        state: { config: selected.result.config },
+                      })
+                    }
+                  >
+                    Duplicate &amp; rerun
+                  </button>
+                  <button type="button" disabled={deleting} onClick={remove}>
+                    Delete experiment
+                  </button>
+                </>
+              )}
+            </div>
+            {!selected && (
+              <p role="status">
+                This experiment could not be found. Choose another saved
+                experiment.
+              </p>
+            )}
+          </section>
+          {selected && <Report key={selected.id} result={selected.result} />}
+        </>
+      )}
+    </div>
   );
 }

@@ -1,87 +1,79 @@
-import { Play } from "lucide-react";
-import { useNavigate } from "react-router-dom";
-import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { APP_ROUTES as routes } from "@/config/routes";
+import type { Experiment } from "@/state/storage";
 
-const simulations = [
-  {
-    name: "Martingale Test",
-    strategy: "Martingale",
-    status: "Completed",
-    profit: "+$245",
-  },
-  {
-    name: "Fibonacci Run",
-    strategy: "Fibonacci",
-    status: "Running",
-    profit: "-",
-  },
-  {
-    name: "Flat Betting",
-    strategy: "Flat Betting",
-    status: "Completed",
-    profit: "+$87",
-  },
-  {
-    name: "Kelly Criterion",
-    strategy: "Kelly",
-    status: "Queued",
-    profit: "-",
-  },
-];
+import { modelName, type summarize } from "./summary";
 
-export function RecentSimulations() {
-  const navigate = useNavigate();
+export interface RecentProps {
+  recent: ReturnType<typeof summarize<Experiment>>["recent"];
+  precision: number;
+}
 
+const date = new Intl.DateTimeFormat(undefined, {
+  dateStyle: "medium",
+  timeStyle: "short",
+});
+
+export function RecentSimulations({ recent, precision }: RecentProps) {
   return (
-    <section className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-sm font-medium uppercase tracking-[0.25em] text-zinc-500">
-            Activity
-          </p>
-          <h2 className="text-xl font-semibold text-white">Recent Simulations</h2>
-        </div>
-
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className="text-blue-400"
-          onClick={() => navigate("/simulator")}
-        >
-          View Simulator
-        </Button>
+    <section className="dash-recent">
+      <div className="dash-heading">
+        <h2>Recent experiments</h2>
+        <Link to={routes.analytics}>View all in Analytics</Link>
       </div>
-
-      <div className="space-y-3">
-        {simulations.map((simulation) => (
-          <div
-            key={simulation.name}
-            className="flex flex-col gap-3 rounded-2xl border border-zinc-800 bg-zinc-950 p-4 transition hover:border-blue-500/30 sm:flex-row sm:items-center sm:justify-between"
-          >
-            <div className="flex items-center gap-4">
-              <div className="rounded-2xl bg-blue-600/10 p-3 text-blue-400">
-                <Play className="h-4 w-4" />
-              </div>
-
-              <div>
-                <p className="font-medium">{simulation.name}</p>
-
-                <p className="text-sm text-zinc-400">
-                  {simulation.strategy}
-                </p>
-              </div>
-            </div>
-
-            <div className="text-right">
-              <p className="text-sm">{simulation.status}</p>
-
-              <p className="text-sm text-zinc-400">
-                {simulation.profit}
-              </p>
-            </div>
-          </div>
-        ))}
+      <div
+        className="scroll"
+        tabIndex={0}
+        role="region"
+        aria-label="Recent experiment results"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Experiment</th>
+              <th>Saved</th>
+              <th>Trials</th>
+              <th>Rounds</th>
+              <th>Mean net (units)</th>
+              <th>Ruin rate</th>
+            </tr>
+          </thead>
+          <tbody>
+            {recent.map(
+              ({ experiment, trials, rounds, meanNet, ruinRate }, i) => (
+                <tr key={experiment.id}>
+                  <td>{i + 1}</td>
+                  <td>
+                    <Link
+                      to={
+                        routes.analytics +
+                        "?id=" +
+                        encodeURIComponent(experiment.id)
+                      }
+                    >
+                      {experiment.name}
+                    </Link>
+                    <small>{modelName(experiment.result.config)}</small>
+                  </td>
+                  <td>
+                    <time dateTime={new Date(experiment.created).toISOString()}>
+                      {date.format(experiment.created)}
+                    </time>
+                  </td>
+                  <td>{trials.toLocaleString()}</td>
+                  <td>{rounds.toLocaleString()}</td>
+                  <td>{meanNet?.toFixed(precision) ?? "—"}</td>
+                  <td>
+                    {ruinRate === null
+                      ? "—"
+                      : ruinRate.toFixed(precision) + "%"}
+                  </td>
+                </tr>
+              ),
+            )}
+          </tbody>
+        </table>
       </div>
     </section>
   );

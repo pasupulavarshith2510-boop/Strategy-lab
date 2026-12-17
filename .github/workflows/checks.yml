@@ -1,0 +1,36 @@
+name: Strategy Lab
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm audit
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - run: npm run benchmark
+      - name: Scan Git history
+        run: |
+          set -euo pipefail
+          version=8.24.3
+          file="gitleaks_${version}_linux_x64.tar.gz"
+          base="https://github.com/gitleaks/gitleaks/releases/download/v$version"
+          curl -fsSL "$base/$file" -o "$RUNNER_TEMP/$file"
+          curl -fsSL "$base/gitleaks_${version}_checksums.txt" -o "$RUNNER_TEMP/checksums"
+          (cd "$RUNNER_TEMP" && grep -F "  $file" checksums | sha256sum -c - && tar -xzf "$file" gitleaks)
+          "$RUNNER_TEMP/gitleaks" git --redact .

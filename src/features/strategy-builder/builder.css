@@ -1,0 +1,128 @@
+.builder-toolbar,
+.builder-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: flex-end;
+}
+.builder-toolbar label {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.builder-tools {
+  margin-block: 1rem;
+  align-items: center;
+}
+.builder-tools button {
+  font-size: 0.81rem;
+  padding: 0.35rem 0.65rem;
+}
+.builder-tools [draggable="true"] {
+  cursor: grab;
+}
+.builder-tools .undo {
+  margin-inline-start: auto;
+}
+.builder-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(265px, 28%);
+  gap: var(--gap);
+  margin-block: 1rem;
+}
+.rule-inspector > label {
+  margin-bottom: 0.8rem;
+}
+.rule-inspector p {
+  color: var(--muted);
+  margin-bottom: 0.8rem;
+}
+.rule-canvas {
+  height: clamp(480px, 62vh, 760px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--background);
+}
+.rule-canvas .react-flow {
+  --xy-edge-stroke: var(--muted);
+  --xy-edge-stroke-width: 2;
+  --xy-controls-button-background-color: var(--card);
+  --xy-controls-button-color: var(--foreground);
+  --xy-controls-button-background-color-hover: var(--raised);
+  --xy-controls-button-border-color: var(--control-border);
+  --xy-attribution-background-color: var(--card);
+}
+.rule-canvas .react-flow__attribution a {
+  color: var(--muted);
+}
+.rule-canvas .react-flow__controls-button {
+  width: 36px;
+  height: 36px;
+}
+.rule-card {
+  --tone: var(--accent);
+  border: 1px solid var(--control-border);
+  border-top: 3px solid var(--tone);
+  border-radius: 10px;
+  background: var(--card);
+  width: 180px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.45;
+  padding: 10px 0;
+  box-shadow: 0 4px 8px rgb(0 0 0 / 0.12);
+}
+.rule-card strong {
+  display: block;
+  color: var(--tone);
+}
+.rule-card span {
+  color: var(--foreground);
+  display: block;
+  overflow-wrap: anywhere;
+  padding-inline: 4px;
+}
+.rule-initial,
+.rule-progression {
+  --tone: var(--positive);
+}
+.rule-stop {
+  --tone: var(--danger);
+}
+.rule-update {
+  --tone: var(--foreground);
+}
+.selected .rule-card {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.rule-card .react-flow__handle {
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  border: 2px solid var(--background);
+}
+.rule-card .react-flow__handle.valid {
+  background: var(--positive);
+  box-shadow: 0 0 0 4px var(--positive);
+}
+.rule-outputs {
+  display: flex;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.rule-outputs > div {
+  flex: 1;
+}
+.builder-status {
+  color: var(--positive);
+}
+@media (max-width: 900px) {
+  .builder-workspace {
+    grid-template-columns: 100%;
+  }
+  .rule-canvas {
+    height: 450px;
+  }
+}
